@@ -1,0 +1,9 @@
+[ ] csv.rkt
+[ ] filters
+[ ] grouping
+[ ] summaries
+[ ] transaction
+[ ] aggregation
+[ ] dataset
+[ ] fin-core
+[ ] predicates

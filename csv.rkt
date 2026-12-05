@@ -3,6 +3,8 @@
 
 (require "transaction.rkt")
 
+(define csv-file "/tests/test-file.csv")
+
 (define (line->trans line)
   (apply trans (string-split line ",")))
 
@@ -16,7 +18,7 @@
           (note t)))
 
 (define (append-transaction-to-csv t)
-  (call-with-output-file "trans.csv"
+  (call-with-output-file csv-file
     #:exists 'append
     (lambda (out)
       (fprintf out "~a\n" (trans->line t))))
