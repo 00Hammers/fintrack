@@ -1,9 +1,30 @@
-[ ] csv.rkt
+[ ] dataset
+	require csv
+	
+	provide load-initial-transactions -> csv.load-transactions-from-csv
+	provide append-transaction 	  -> append-transaction-to-csv 
 [ ] filters
 [ ] grouping
 [ ] summaries
+	require transaction
+	require predicates
+
+	privde entrate/uscite/risparmi/crediti -> predicates.entrata/uscita/risparmio/credito?
+	provide total			       -> transaction.amount
+	provide saldo			       -> total, entrate/uscite/risparmi
+	provide summary			       -> saldo, total, entrate/uscite/risparmi/crediti
 [ ] transaction
+	provide trans
+	provide trans-types
+	provide raw-trans->trans	-> transaction.costruttore
+	provide selettori		-> transaction.accessors
 [ ] aggregation
-[ ] dataset
+[ ] csv
+	require transaction
+	
+	provide trans->line 		   -> transaction.selettori
+	provide line->trans		   -> transaction.costruttore
+	provide append-transaction-to-csv  -> trans->line
+	provide load-transactions-from-csv -> transaction.raw-trans->trans, transaction.line->trans
 [ ] fin-core
 [ ] predicates

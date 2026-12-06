@@ -24,8 +24,8 @@
       (fprintf out "~a\n" (trans->line t))))
   t)
 
-(define (load-transactions-from-csv path)
-  (with-input-from-file path
+(define (load-transactions-from-csv)
+  (with-input-from-file csv-file
     (lambda ()
       (for/list ([line (in-lines)])
         (raw-trans->trans

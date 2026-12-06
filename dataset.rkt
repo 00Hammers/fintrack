@@ -5,7 +5,7 @@
 
 (define (load-initial-transactions source)
   (if (eq? source 'csv)
-      (load-transactions-from-csv "trans.csv")
+      (load-transactions-from-csv)
       (error 'Inizializzazione "Formato non riconosciuto")))
 
 (define (append-transaction t)
