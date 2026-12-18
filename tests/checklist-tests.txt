@@ -1,30 +1,59 @@
 [ ] dataset
 	require csv
 	
-	provide load-initial-transactions -> csv.load-transactions-from-csv
-	provide append-transaction 	  -> append-transaction-to-csv 
+	provide load-initial-transactions	-> csv.load-transactions-from-csv
+	provide append-transaction		-> append-transaction-to-csv 
 [ ] filters
+	require transaction
+	require predicates
+	
+	provide and/or/not-filter
+	provide filter-by-cateogry/year/month	-> predicates.category/year/month=?
 [ ] grouping
+	provide group-by
 [ ] summaries
 	require transaction
 	require predicates
 
-	privde entrate/uscite/risparmi/crediti -> predicates.entrata/uscita/risparmio/credito?
-	provide total			       -> transaction.amount
-	provide saldo			       -> total, entrate/uscite/risparmi
-	provide summary			       -> saldo, total, entrate/uscite/risparmi/crediti
+	provide entrate/uscite/risparmi/crediti	-> predicates.entrata/uscita/risparmio/credito?
+	provide total				-> transaction.amount
+	provide saldo				-> total, entrate/uscite/risparmi
+	provide summary				-> saldo, total, entrate/uscite/risparmi/crediti
 [ ] transaction
 	provide trans
 	provide trans-types
-	provide raw-trans->trans	-> transaction.costruttore
-	provide selettori		-> transaction.accessors
+	provide raw-trans->trans		-> transaction.costruttore
+	provide selettori			-> transaction.accessors
 [ ] aggregation
+	provide aggregate
+	provide somma
+	provide media
+	provide conta
+	provide massimo
+	provide minimo
 [ ] csv
 	require transaction
 	
-	provide trans->line 		   -> transaction.selettori
-	provide line->trans		   -> transaction.costruttore
-	provide append-transaction-to-csv  -> trans->line
-	provide load-transactions-from-csv -> transaction.raw-trans->trans, transaction.line->trans
+	provide trans->line			-> transaction.selettori
+	provide line->trans			-> transaction.costruttore
+	provide append-transaction-to-csv	-> trans->line
+	provide load-transactions-from-csv	-> transaction.raw-trans->trans, transaction.line->trans
 [ ] fin-core
+	require transaction
+	require dataset
+	
+	utilize transactions			-> dataset.load-initial-transactions
+	utilize add-transaction!		-> dataset.append-transactions!, transaction.costruttore
+	print-trans
+	category-column				-> transaction.selettori
+	months
+	month-names
+	month->month-name
+	
+	provide get-transaction			-> transactions
+	provide add-transaction!	
 [ ] predicates
+	require transaction
+	
+	provide year/month/type/category=?		-> transaction.selettori
+	provide entrata/uscita/risparmio/credito?	-> transaction.selettori
