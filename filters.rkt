@@ -16,13 +16,13 @@
   (lambda (t)
     (not (p t))))
 
-(define (filter-by-category transactions c)
+(define (filter-by-category c transactions)
   (filter (category=? c) transactions))
 
-(define (filter-by-year transactions y)
+(define (filter-by-year y transactions)
   (filter (year=? y) transactions))
 
-(define (filter-by-month transactions m)
+(define (filter-by-month m transactions)
   (filter (month=? m) transactions))
 
 (provide and-filter or-filter not-filter
