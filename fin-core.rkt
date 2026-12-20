@@ -29,7 +29,7 @@
   t)
   
 (define transactions
-  (load-initial-transactions 'csv))
+  (load-initial-transactions csv-file))
 
 (define (get-transactions)
   transactions)

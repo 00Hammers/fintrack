@@ -1,15 +1,19 @@
 ;; dataset
 #lang racket
 
-(require "csv.rkt")
+(require "csv.rkt"
+         racket/path)
 
 (define (load-initial-transactions path)
   (define extension
     (path-get-extension path))
   
-  (if (eq? extension ".csv")
-      (load-transactions-from-csv path)
-      (error 'Inizializzazione "Formato non riconosciuto")))
+  (cond [(equal? extension #".csv")
+         (load-transactions-from-csv path)]
+        [else
+         (error 'load-initial-transactions
+             "Formato non supportato: ~a"
+             path)]))
 
 (define (append-transaction t path)
   (define extension
